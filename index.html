@@ -1,0 +1,245 @@
+valentine-for-des/
+│
+├── index.html
+├── style.css
+├── script.js
+├── from-eden.mp3     ← (YOU add this song)
+└── intro.png         ← (the image you sent)<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Des ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            background-color: #fcfaff; 
+            color: #5e35b1;
+            font-family: 'Arial Rounded MT Bold', 'Helvetica', sans-serif;
+            margin: 0; height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; text-align: center;
+        }
+
+        /* Intro Screen */
+        #intro-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: white; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer;
+        }
+
+        .intro-gif { width: 220px; border-radius: 20px; margin-bottom: 20px; }
+
+        /* Main Game Area */
+        .container { position: relative; z-index: 1; padding: 20px; width: 100%; }
+        .btn-wrap { display: flex; justify-content: center; gap: 20px; margin-top: 30px; height: 80px; position: relative; }
+        
+        button {
+            padding: 15px 45px; font-size: 1.3rem; border-radius: 50px; border: none; cursor: pointer; font-weight: bold; transition: 0.3s;
+        }
+
+        #yesBtn { background-color: #7b1fa2; color: white; box-shadow: 0 5px 15px rgba(123, 31, 162, 0.3); }
+        #noBtn { background-color: #ede7f6; color: #7b1fa2; position: absolute; }
+
+        /* The "Nooo" Meme Reaction */
+        #meme-zone { margin-top: 20px; display: none; transition: 0.3s; }
+        .meme-gif { width: 200px; border-radius: 15px; border: 3px solid #7b1fa2; }
+    </style>
+</head>
+<body>
+
+    <div id="intro-screen" onclick="startApp()">
+        <img src="https://media.tenor.com/Z_S-w8W9K8UAAAAM/milk-and-mocha-bear.gif" class="intro-gif">
+        <h1 style="color: #4a148c;">Hey Des... 🧸</h1>
+        <p>I have a surprise for you. Click to open! 🎁</p>
+    </div>
+
+    <iframe id="hozier" width="0" height="0" src="" frameborder="0" allow="autoplay"></iframe>
+
+    <div class="container" id="mainBody">
+        <div style="font-size: 60px;">🧸🍟</div>
+        <h1 id="question">Des, will you be my Valentine?</h1>
+        
+        <div class="btn-wrap">
+            <button id="yesBtn" onclick="celebrate()">Yes</button>
+            <button id="noBtn" onmouseover="dodge()">No</button>
+        </div>
+
+        <div id="meme-zone">
+            <img src="https://media.tenor.com/vHqjHnS6S_oAAAAM/nooo-no.gif" class="meme-gif">
+            <h2 style="color: #d32f2f;">Noooo😭🍟</h2>
+        </div>
+    </div>
+
+    <script>
+        function startApp() {
+            document.getElementById('intro-screen').style.display = 'none';
+            // Plays From Eden - Hozier
+            document.getElementById('hozier').src = "https://www.youtube.com/embed/cI0wUoCLnLk?autoplay=1&start=46";
+        }
+
+        function dodge() {
+            const noBtn = document.getElementById('noBtn');
+            // Makes the button jump around the whole screen
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 150);
+            
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            
+            // Show the "Nooo" meme
+            document.getElementById('meme-zone').style.display = 'block';
+            document.getElementById('question').innerText = "Wrong button, Des! 😜";
+        }
+
+        function celebrate() {
+            // Confetti explosion
+            confetti({
+                particleCount: 200,
+                spread: 90,
+                origin: { y: 0.6 },
+                colors: ['#7b1fa2', '#d1c4e9', '#ffeb3b']
+            });
+
+            document.getElementById('mainBody').innerHTML = `
+                <div style="animation: zoomIn 0.5s ease-out;">
+                    <h1 style="font-size: 3.5rem;">YAY! 🎉</h1>
+                    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpqcXJ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/3o7TKMGpxxcaatvCO4/giphy.gif" style="width:200px; border-radius:20px;">
+                    <p style="font-size: 1.8rem; margin: 20px 0;">
+                        I love you just the way I love my <b>fries</b> 😝😂
+                    </p>
+                    <h2 style="color: #7b1fa2;">From Samosa 🥟❤️</h2>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Des 💜</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- AUTOPLAY MUSIC -->
+<audio id="music" autoplay loop>
+  <source src="from-eden.mp3" type="audio/mpeg">
+</audio>
+
+<!-- INTRO -->
+<div id="intro">
+  <img src="intro.png" alt="Valentine Intro">
+  <button onclick="start()">Click to start</button>
+</div>
+
+<!-- MAIN -->
+<div id="main" class="hidden">
+  <h1>Des, will you be my Valentine? 💜</h1>
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClicked()">Yes</button>
+    <button id="no" onmouseover="moveNo()">No</button>
+  </div>
+
+  <div id="popup"></div>
+
+  <p class="from">
+    🧸🍟<br>
+    I love you just the way I love my fries<br>
+    <b>From Samosa 😝</b>
+  </p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>body {
+  font-family: "Comic Sans MS", cursive;
+  background: #f7f3ee;
+  text-align: center;
+  color: #3b2f2f;
+}
+
+.hidden {
+  display: none;
+}
+
+/* INTRO */
+#intro img {
+  width: 85%;
+  max-width: 420px;
+  margin-top: 30px;
+}
+
+#intro button {
+  margin-top: 20px;
+  background: #6a0dad;
+  color: white;
+}
+
+/* BUTTONS */
+button {
+  padding: 14px 26px;
+  border-radius: 14px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.buttons {
+  margin-top: 25px;
+}
+
+#yes {
+  background: #6a0dad;
+  color: white;
+}
+
+#no {
+  background: #c9b6a3;
+  position: relative;
+}
+
+/* POPUPS */
+#popup {
+  margin-top: 18px;
+  font-size: 18px;
+  color: #6a0dad;
+}
+
+/* FOOTER */
+.from {
+  margin-top: 35px;
+}function start() {
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("main").classList.remove("hidden");
+
+  // force music play on mobile
+  const music = document.getElementById("music");
+  music.play();
+}
+
+function moveNo() {
+  const no = document.getElementById("no");
+  const x = Math.random() * 220 - 110;
+  const y = Math.random() * 220 - 110;
+  no.style.transform = `translate(${x}px, ${y}px)`;
+
+  const messages = [
+    "Noooo 😭",
+    "Choose wisely 👀",
+    "Wrong answer 😭",
+    "Try again 😝"
+  ];
+
+  document.getElementById("popup").innerText =
+    messages[Math.floor(Math.random() * messages.length)];
+}
+
+function yesClicked() {
+  document.body.innerHTML = `
+    <h1>YAYYYY 🎉💜</h1>
+    <h2>You’re officially my Valentine 😍</h2>
+    <div style="font-size:40px">🎊🎉🎊🎉🎊</div>
+    <p>From Samosa 🧸🍟</p>
+  `;
+}
